@@ -22,6 +22,9 @@ sup.fnref a { color: #2b5a8a; }
 .cover-ornament { color: #a07b4a; font-size: 1.4em; margin-bottom: 8mm; }
 .cover-authors { font-size: 1.1em; font-variant: small-caps; }
 .cover-aff { font-size: 0.8em; color: #5d5448; margin-top: 2mm; }
+.credits { break-after: page; text-align: center; padding-top: 10mm; }
+.credits-authors { font-variant: small-caps; margin-bottom: 5mm; }
+.credits .cover-aff { margin-top: 3mm; line-height: 1.45; }
 .cover-small { margin-top: auto; font-size: 0.75em; color: #6d6252; line-height: 1.5; }
 
 /* ---------- table of contents ---------- */

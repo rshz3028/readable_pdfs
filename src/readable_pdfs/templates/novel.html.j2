@@ -14,13 +14,19 @@
   <h1 class="cover-title">{{ meta.title }}</h1>
   <div class="cover-ornament">❖</div>
   {% if meta.authors %}<div class="cover-authors">{{ meta.authors | join(", ") }}</div>{% endif %}
-  {% for a in meta.affiliations %}<div class="cover-aff">{{ a }}</div>{% endfor %}
   <div class="cover-small">
     {% if meta.volume_pages %}<div>{{ meta.volume_pages }}</div>{% endif %}
     {% if meta.dates %}<div>{{ meta.dates }}</div>{% endif %}
     {% if meta.doi %}<div>doi: {{ meta.doi }}</div>{% endif %}
   </div>
 </section>
+
+{% if meta.affiliations %}
+<section class="credits">
+  {% if meta.authors %}<div class="credits-authors">{{ meta.authors | join(", ") }}</div>{% endif %}
+  {% for a in meta.affiliations %}<div class="cover-aff">{{ a }}</div>{% endfor %}
+</section>
+{% endif %}
 
 <nav class="toc">
   <h2>Contents</h2>
