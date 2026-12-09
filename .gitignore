@@ -1,0 +1,12 @@
+out/
+in/*
+!in/.gitkeep
+done/*
+!done/.gitkeep
+*.pdf
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+CLAUDE.md

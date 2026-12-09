@@ -1,0 +1,65 @@
+/* Light-novel / webnovel styling for print (Chromium paged media). */
+@page { margin: 15mm 12mm 16mm 12mm; }
+@page :first { margin: 0; }
+
+html { font-family: "Georgia", "Cambria", "Noto Serif", serif; font-size: 11pt; color: #1d1d1f; }
+body { margin: 0; line-height: 1.72; text-rendering: optimizeLegibility; }
+
+/* Short, airy paragraphs separated by space (webnovel style), no indents. */
+p { margin: 0 0 0.95em 0; text-align: left; orphans: 2; widows: 2; hyphens: manual; overflow-wrap: break-word; }
+em { font-style: italic; }
+a { color: inherit; text-decoration: none; }
+sup { font-size: 0.68em; line-height: 0; }
+sup.cite a { color: #8a5a2b; }
+sup.fnref a { color: #2b5a8a; }
+
+/* ---------- cover ---------- */
+.cover { height: 182mm; box-sizing: border-box; padding: 24mm 14mm 14mm; display: flex; flex-direction: column;
+         align-items: center; text-align: center; break-after: page;
+         background: linear-gradient(170deg, #f7f1e6 0%, #efe3cc 100%); }
+.cover-series { font-variant: small-caps; font-size: 0.85em; color: #7a6a52; }
+.cover-title { font-size: 1.85em; line-height: 1.25; margin: 14mm 0 6mm; font-weight: normal; }
+.cover-ornament { color: #a07b4a; font-size: 1.4em; margin-bottom: 8mm; }
+.cover-authors { font-size: 1.1em; font-variant: small-caps; }
+.cover-aff { font-size: 0.8em; color: #5d5448; margin-top: 2mm; }
+.cover-small { margin-top: auto; font-size: 0.75em; color: #6d6252; line-height: 1.5; }
+
+/* ---------- table of contents ---------- */
+.toc { break-after: page; }
+.toc h2 { text-align: center; font-weight: normal; letter-spacing: 0.2em; font-variant: small-caps; margin: 6mm 0 6mm; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 0 0 0.7em; line-height: 1.4; }
+.toc-label { font-variant: small-caps; letter-spacing: 0.06em; color: #7a6a52; display: block; font-size: 0.85em; }
+.toc-title { display: block; }
+
+/* ---------- chapters ---------- */
+.chapter { break-before: page; }
+.chapter-head { text-align: center; margin: 14mm 0 9mm; }
+.chapter-head h2 { font-weight: normal; margin: 0; }
+.chapter-label { display: block; font-variant: small-caps; letter-spacing: 0.22em; font-size: 0.8em; color: #8a5a2b; }
+.chapter-title { display: block; font-size: 1.35em; line-height: 1.3; margin-top: 3mm; }
+.chapter-rule { color: #b89466; margin-top: 4mm; font-size: 0.85em; }
+
+.scene-break { text-align: center; color: #b89466; letter-spacing: 0.5em; margin: 1.6em 0 0.6em; break-after: avoid; }
+.scene-title { text-align: center; font-weight: normal; font-style: italic; font-size: 1.02em; margin: 0 0 1.1em; break-after: avoid; }
+
+/* ---------- figures, tables, equations ---------- */
+figure { margin: 1.2em 0 1.4em; break-inside: avoid; }
+figure img { display: block; max-width: 100%; max-height: 120mm; margin: 0 auto; }
+figcaption { font-size: 0.82em; line-height: 1.5; color: #3d3a35; margin-top: 0.6em; padding: 0.5em 0.7em;
+             border-left: 2px solid #d6c19c; background: #faf6ee; }
+.tablefig figcaption { margin: 0 0 0.6em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.72em; line-height: 1.35; }
+th, td { border-bottom: 1px solid #d8d2c6; padding: 0.3em 0.35em; text-align: left; vertical-align: top; }
+th { border-bottom: 1.5px solid #8a7a62; font-weight: bold; }
+.equation { margin: 1em 0; text-align: center; position: relative; overflow-x: hidden; }
+.eq-label { position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 0.85em; }
+
+/* ---------- notes ---------- */
+.tl-notes { margin-top: 1.6em; padding-top: 0.8em; border-top: 1px solid #d6c19c; font-size: 0.8em; line-height: 1.5; }
+.tl-notes p, .note { margin-bottom: 0.6em; }
+.note { font-size: 0.8em; line-height: 1.5; }
+.fn-mark { color: #2b5a8a; font-weight: bold; margin-right: 0.3em; }
+.refs { list-style: none; padding: 0; margin: 0; font-size: 0.8em; line-height: 1.5; }
+.refs li { margin-bottom: 0.7em; break-inside: avoid; }
+.ref-no { color: #8a5a2b; font-weight: bold; }

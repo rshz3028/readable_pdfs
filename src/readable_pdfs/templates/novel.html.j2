@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ meta.title }}</title>
+<link rel="stylesheet" href="{{ assets }}/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="{{ assets }}/novel.css">
+<style>@page { size: {{ page_w }} {{ page_h }}; } .cover { height: {{ page_h }}; }</style>
+</head>
+<body>
+
+<section class="cover">
+  {% if meta.journal %}<div class="cover-series">{{ meta.journal }}{% if meta.year %} · {{ meta.year }}{% endif %}</div>{% endif %}
+  <h1 class="cover-title">{{ meta.title }}</h1>
+  <div class="cover-ornament">❖</div>
+  {% if meta.authors %}<div class="cover-authors">{{ meta.authors | join(", ") }}</div>{% endif %}
+  {% for a in meta.affiliations %}<div class="cover-aff">{{ a }}</div>{% endfor %}
+  <div class="cover-small">
+    {% if meta.volume_pages %}<div>{{ meta.volume_pages }}</div>{% endif %}
+    {% if meta.dates %}<div>{{ meta.dates }}</div>{% endif %}
+    {% if meta.doi %}<div>doi: {{ meta.doi }}</div>{% endif %}
+  </div>
+</section>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+  {% for ch in chapters %}
+    <li><a href="#{{ ch.anchor }}"><span class="toc-label">{{ ch.label }}</span>{% if ch.title %} <span class="toc-title">{{ ch.title | safe }}</span>{% endif %}</a></li>
+  {% endfor %}
+  {% if references or loose_footnotes %}<li><a href="#notes"><span class="toc-label">Notes &amp; References</span></a></li>{% endif %}
+  </ol>
+</nav>
+
+{% for ch in chapters %}
+<section class="chapter" id="{{ ch.anchor }}">
+  <header class="chapter-head">
+    <h2><span class="chapter-label">{{ ch.label }}</span>{% if ch.title %}<span class="chapter-title">{{ ch.title | safe }}</span>{% endif %}</h2>
+    <div class="chapter-rule">— ◆ —</div>
+  </header>
+  {% for it in ch.items %}
+    {% if it.kind == "p" %}<p>{{ it.html | safe }}</p>
+    {% elif it.kind == "scene" %}<div class="scene-break">◇ ◇ ◇</div><h3 class="scene-title">{{ it.html | safe }}</h3>
+    {% elif it.kind == "equation" %}<div class="equation">\[{{ it.html | safe }}\]{% if it.block.id %}<span class="eq-label">({{ it.block.id }})</span>{% endif %}</div>
+    {% elif it.kind == "figure" %}
+      <figure class="illustration">
+        {% if it.src %}<img src="{{ it.src }}" alt="Figure {{ it.block.id }}">{% endif %}
+        <figcaption>{{ it.html | safe }}</figcaption>
+      </figure>
+    {% elif it.kind == "table" %}
+      <figure class="tablefig">
+        <figcaption>{{ it.html | safe }}</figcaption>
+        {% if it.block.rows %}
+        <table>
+          {% for row in it.block.rows %}
+          {% set r = loop.index0 %}<tr>{% for cell in row %}{% if r == 0 %}<th>{{ cell | inline }}</th>{% else %}<td>{{ cell | inline }}</td>{% endif %}{% endfor %}</tr>
+          {% endfor %}
+        </table>
+        {% elif it.src %}<img src="{{ it.src }}" alt="Table {{ it.block.id }}">{% endif %}
+      </figure>
+    {% endif %}
+  {% endfor %}
+  {% if ch.footnotes %}
+  <aside class="tl-notes">
+    {% for fn in ch.footnotes %}<p id="fn-{{ fn.id | slug }}"><span class="fn-mark">{{ fn.id }}</span> {{ fn.text | inline }}</p>{% endfor %}
+  </aside>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if references or loose_footnotes %}
+<section class="chapter notes" id="notes">
+  <header class="chapter-head">
+    <h2><span class="chapter-label">Notes &amp; References</span></h2>
+    <div class="chapter-rule">— ◆ —</div>
+  </header>
+  {% for fn in loose_footnotes %}<p class="note" id="fn-{{ fn.id | slug }}"><span class="fn-mark">{{ fn.id }}</span> {{ fn.text | inline }}</p>{% endfor %}
+  <ol class="refs">
+  {% for r in references %}<li id="ref-{{ r.id }}"><span class="ref-no">{{ r.id }}.</span> {{ r.text | inline }}</li>{% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<script src="{{ assets }}/vendor/katex/katex.min.js"></script>
+<script src="{{ assets }}/vendor/katex/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.body, {delimiters: [
+    {left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}],
+    throwOnError: false});
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>
